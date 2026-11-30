@@ -36,5 +36,12 @@ app.get('/', (req, res) => res.render('index', { title: 'Shortz-App-TDD' }));
 // 404
 app.use((req, res) => res.status(404).render('error'));
 
+export function validarValorPositivo(valor) {
+  if (typeof valor !== 'number' || valor < 0) {
+    throw new Error('O valor não pode ser negativo');
+  }
+  return true;
+};
+
 
 export default app;
